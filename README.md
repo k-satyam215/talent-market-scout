@@ -30,13 +30,23 @@ python -m scout --role "Software Engineer" --location "United States" --country 
 
 The default [Jobicy public API](https://jobicy.com/jobs-rss-feed) requires no key or account. It covers recent remote postings and work eligibility, so it cannot measure a whole city's hiring market. Search broadening explores nearby titles and available cursor pages within its fixed seven-day feed. Preserve the Jobicy attribution and listing URLs. In this mode, country helps select the eligibility region. India uses the APAC index and includes worldwide listings, with relevance checked against the request. Use the summary and run notes to see what was covered.
 
+#### Groq Free as a hosted alternative
+
+If Ollama is unavailable, create a key on the [Groq Console](https://console.groq.com/keys) and put it in `.env` as `GROQ_API_KEY`. Keep the Groq account on its Free plan if you want requests limited to the free allowance. Groq applies [account and model limits](https://console.groq.com/docs/rate-limits). This option sends the hiring request and public job snippets to Groq.
+
+```sh
+python -m scout --llm groq --role "Software Engineer" --location "United States" --country us --workplace remote --out runs/live-groq
+```
+
+Ollama remains the default and needs no Groq account. Both backends use separate model calls for JSON-schema output and search tool selection.
+
 For geographic markets outside the remote-only feed, optionally copy `.env.example` to `.env`, add your [Adzuna evaluation credentials](https://developer.adzuna.com/), and pass `--source adzuna`. This is subject to the available evaluation allowance and Adzuna terms. No paid plan is needed for the default Jobicy workflow.
 
 ```sh
 python -m scout --source adzuna --role "Data Analyst" --location "Bangalore" --country in --out runs/live-india
 ```
 
-`--seniority` and `--workplace` constraints are checked during relevance analysis. Pay uses the country's default currency or the one specified by `--currency`, and rows in other currencies are excluded without conversion. The CLI requires an installed local model for live analysis. Both offline sample paths still work with `--demo` and no model download.
+`--seniority` and `--workplace` constraints are checked during relevance analysis. Pay uses the country's default currency or the one specified by `--currency`, and rows in other currencies are excluded without conversion. Live analysis requires either an installed local model or a Groq API key. Both offline sample paths still work with `--demo` and no model download.
 
 ## Graph
 

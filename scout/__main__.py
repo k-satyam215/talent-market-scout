@@ -29,6 +29,7 @@ def run():
     parser.add_argument("--workplace", default="any", choices=["any", "remote", "hybrid", "on-site"])
     parser.add_argument("--currency", choices=["INR", "USD", "GBP", "AUD", "CAD"])
     parser.add_argument("--demo", action="store_true", help="Use clearly labelled fictional fixtures.")
+    parser.add_argument("--llm", default="ollama", choices=["ollama", "groq"])
     parser.add_argument("--source", default="jobicy", choices=["jobicy", "adzuna"])
     parser.add_argument("--out", type=Path, default=Path("runs/latest"))
     args = parser.parse_args()
@@ -43,23 +44,33 @@ def run():
             graph = build_graph(FixtureJobs(), FixtureModel(), clock=lambda: date(2026, 12, 11))
         else:
             client = stack.enter_context(httpx.Client())
-            model_name = os.getenv("OLLAMA_MODEL", "qwen3:4b-instruct")
             try:
                 if args.source == "jobicy" and args.workplace != "remote":
                     parser.error("Jobicy covers remote jobs. Set --workplace remote or select --source adzuna.")
                 jobs = Jobicy(client) if args.source == "jobicy" else Adzuna(client)
-                installed = client.get("http://127.0.0.1:11434/api/tags", timeout=5)
-                installed.raise_for_status()
-                names = {item.get("name") for item in installed.json().get("models", [])}
-                if model_name not in names and f"{model_name}:latest" not in names:
-                    parser.error(f"Install the local model with: ollama pull {model_name}")
-            except httpx.HTTPError:
-                parser.error("Start Ollama on localhost port 11434 or use --demo.")
             except ValueError as exc:
                 parser.error(str(exc))
-            model = Model(ChatOllama(model=model_name, base_url="http://127.0.0.1:11434",
-                                     temperature=0, num_ctx=16384,
-                                     client_kwargs={"timeout": 240}))
+            if args.llm == "groq":
+                from langchain_groq import ChatGroq
+
+                if not os.getenv("GROQ_API_KEY"):
+                    parser.error("Set GROQ_API_KEY in .env to use Groq, or use --llm ollama.")
+                chat = ChatGroq(model="openai/gpt-oss-20b", reasoning_effort="low",
+                                temperature=0, timeout=35, max_retries=0)
+            else:
+                model_name = os.getenv("OLLAMA_MODEL", "qwen3:4b-instruct")
+                try:
+                    installed = client.get("http://127.0.0.1:11434/api/tags", timeout=5)
+                    installed.raise_for_status()
+                    names = {item.get("name") for item in installed.json().get("models", [])}
+                except (httpx.HTTPError, ValueError):
+                    parser.error("Start Ollama on localhost port 11434 or use --demo.")
+                if model_name not in names and f"{model_name}:latest" not in names:
+                    parser.error(f"Install the local model with: ollama pull {model_name}")
+                chat = ChatOllama(model=model_name, base_url="http://127.0.0.1:11434",
+                                  temperature=0, num_ctx=16384,
+                                  client_kwargs={"timeout": 240})
+            model = Model(chat)
             graph = build_graph(jobs, model)
         config = {"configurable": {"thread_id": str(uuid4())}, "recursion_limit": 100}
         result = graph.invoke({"request": request}, config)

@@ -95,3 +95,48 @@ class FreeLivePathTests(unittest.TestCase):
         self.assertIn("Python".lower(), brief["recommendations"]["skills"])
         self.assertIn("0 of 1 postings", next(i["finding"] for i in brief["insights"]
                                               if "usable disclosed pay" in i["finding"]))
+
+
+class GroqBackendTests(unittest.TestCase):
+    def test_groq_tool_selection_and_schema_are_separate(self):
+        from langchain_core.tools import tool
+        from langchain_groq import ChatGroq
+        from scout.models import Plan
+
+        payloads = []
+
+        def respond(request):
+            payload = json.loads(request.content)
+            payloads.append(payload)
+            message = {"role": "assistant"}
+            if "response_format" in payload:
+                message["content"] = '{"fields":[]}'
+            else:
+                message["tool_calls"] = [{
+                    "id": "call-1", "type": "function", "function": {
+                        "name": "search_jobs", "arguments": '{"title":"Software Engineer","page":1}'
+                    }
+                }]
+            return httpx.Response(200, json={
+                "id": "mock-completion", "object": "chat.completion", "created": 0,
+                "model": "openai/gpt-oss-20b",
+                "choices": [{"index": 0, "message": message,
+                             "finish_reason": "tool_calls" if "tool_calls" in message else "stop"}],
+            })
+
+        @tool
+        def search_jobs(title: str, page: int) -> int:
+            """Select a jobs page."""
+            return 0
+
+        request = Request(role="Software Engineer", location="United States", country="us",
+                          workplace="remote")
+        with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+            model = Model(ChatGroq(model="openai/gpt-oss-20b", api_key="mock-key",
+                                   reasoning_effort="low", http_client=client))
+            self.assertEqual(model.intake(request, []).fields, [])
+            self.assertEqual(model.choose(request, Plan(titles=[request.role]), 0, [], search_jobs),
+                             [{"title": request.role, "page": 1}])
+        self.assertEqual(payloads[0]["response_format"]["type"], "json_schema")
+        self.assertNotIn("tools", payloads[0])
+        self.assertNotIn("response_format", payloads[1])
