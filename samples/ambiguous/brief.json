@@ -198,7 +198,7 @@
       "Sample counts reflect the bounded source search. They do not estimate total vacancies.",
       "Salary uses advertised annualized midpoints, excludes predictions and incomplete ranges, and annualizes confirmed full-time hourly figures at 2,080 hours and monthly figures at 12 months.",
       "Pay disclosure here means a usable disclosed range. Snippets may omit pay and skills.",
-      "No currency conversion. Requested currency: USD. Reported currency: USD.",
+      "Pay calculations use only USD ranges. No currency conversion.",
       "Hiring outlook reflects observed posting pressure. Candidate supply and time-to-hire are unmeasured."
     ]
   },
@@ -214,6 +214,7 @@
       "salary_min": 76000.0,
       "salary_max": 91000.0,
       "salary_period": "year",
+      "salary_currency": null,
       "predicted": false,
       "full_time": true
     },
@@ -228,6 +229,7 @@
       "salary_min": null,
       "salary_max": null,
       "salary_period": "year",
+      "salary_currency": null,
       "predicted": false,
       "full_time": true
     },
@@ -242,6 +244,7 @@
       "salary_min": null,
       "salary_max": null,
       "salary_period": "year",
+      "salary_currency": null,
       "predicted": false,
       "full_time": true
     },
@@ -256,6 +259,7 @@
       "salary_min": 79000.0,
       "salary_max": 94000.0,
       "salary_period": "year",
+      "salary_currency": null,
       "predicted": false,
       "full_time": true
     },
@@ -270,6 +274,7 @@
       "salary_min": null,
       "salary_max": null,
       "salary_period": "year",
+      "salary_currency": null,
       "predicted": false,
       "full_time": true
     },
@@ -284,6 +289,7 @@
       "salary_min": null,
       "salary_max": null,
       "salary_period": "year",
+      "salary_currency": null,
       "predicted": false,
       "full_time": true
     },
@@ -298,6 +304,7 @@
       "salary_min": 82000.0,
       "salary_max": 97000.0,
       "salary_period": "year",
+      "salary_currency": null,
       "predicted": false,
       "full_time": true
     },
@@ -312,6 +319,7 @@
       "salary_min": null,
       "salary_max": null,
       "salary_period": "year",
+      "salary_currency": null,
       "predicted": false,
       "full_time": true
     }

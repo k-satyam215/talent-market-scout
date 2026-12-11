@@ -45,7 +45,11 @@ def obvious_fields(request):
     fields = []
     if key(request.role) in GENERIC:
         fields.append("role")
-    if key(request.location) in REGIONS | GENERIC:
+    region = key(request.location)
+    national_remote = request.workplace == "remote" and region in {
+        "india", "uk", "usa", "united states", "canada", "australia"
+    }
+    if region in GENERIC or (region in REGIONS and not national_remote):
         fields.append("location")
     return fields
 
@@ -117,7 +121,7 @@ def build_graph(jobs, model, checkpointer=None, clock=date.today):
 
     def fetch(state):
         request, plan, stage = state["request"], state["plan"], state["stage"]
-        days = plan.days + 15 * stage
+        days = min(plan.days + 15 * stage, getattr(jobs, "max_days", 75))
         searches = state["searches"].copy()
         errors = state["errors"].copy()
         used = {(row["title"], row["page"], row["days"]) for row in searches}
@@ -153,8 +157,11 @@ def build_graph(jobs, model, checkpointer=None, clock=date.today):
         except Exception:
             errors.append("Tool selection unavailable; used a bounded default search.")
         if len(searches) == previous_count:
-            search_jobs.invoke({"title": plan.titles[min(stage, len(plan.titles) - 1)],
-                                "page": stage + 1})
+            options = [(title, page) for title in plan.titles for page in range(1, 5)
+                       if (title, page, days) not in used]
+            if options:
+                title, page = options[0]
+                search_jobs.invoke({"title": title, "page": page})
         return {"postings": deduplicate([*state["postings"], *fetched]), "searches": searches,
                 "errors": errors}
 

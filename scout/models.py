@@ -33,6 +33,7 @@ class Posting(BaseModel):
     salary_min: float | None = None
     salary_max: float | None = None
     salary_period: Literal["year", "month", "hour", "unknown"] = "unknown"
+    salary_currency: str | None = None
     predicted: bool = True
     full_time: bool = False
 

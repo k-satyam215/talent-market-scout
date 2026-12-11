@@ -8,13 +8,13 @@ from uuid import uuid4
 
 from dotenv import load_dotenv
 import httpx
-from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
 from langgraph.types import Command
 from pydantic import ValidationError
 
 from .demo import FixtureJobs, FixtureModel
 from .graph import build_graph
-from .jobs import Adzuna
+from .jobs import Adzuna, Jobicy
 from .llm import Model
 from .models import Brief, Request
 from .report import markdown
@@ -29,6 +29,7 @@ def run():
     parser.add_argument("--workplace", default="any", choices=["any", "remote", "hybrid", "on-site"])
     parser.add_argument("--currency", choices=["INR", "USD", "GBP", "AUD", "CAD"])
     parser.add_argument("--demo", action="store_true", help="Use clearly labelled fictional fixtures.")
+    parser.add_argument("--source", default="jobicy", choices=["jobicy", "adzuna"])
     parser.add_argument("--out", type=Path, default=Path("runs/latest"))
     args = parser.parse_args()
     try:
@@ -41,14 +42,24 @@ def run():
         if args.demo:
             graph = build_graph(FixtureJobs(), FixtureModel(), clock=lambda: date(2026, 12, 11))
         else:
-            if not os.getenv("OPENAI_API_KEY"):
-                parser.error("Set OPENAI_API_KEY in .env or run with --demo.")
+            client = stack.enter_context(httpx.Client())
+            model_name = os.getenv("OLLAMA_MODEL", "qwen3:4b-instruct")
             try:
-                jobs = Adzuna(stack.enter_context(httpx.Client()))
+                if args.source == "jobicy" and args.workplace != "remote":
+                    parser.error("Jobicy covers remote jobs. Set --workplace remote or select --source adzuna.")
+                jobs = Jobicy(client) if args.source == "jobicy" else Adzuna(client)
+                installed = client.get("http://127.0.0.1:11434/api/tags", timeout=5)
+                installed.raise_for_status()
+                names = {item.get("name") for item in installed.json().get("models", [])}
+                if model_name not in names and f"{model_name}:latest" not in names:
+                    parser.error(f"Install the local model with: ollama pull {model_name}")
+            except httpx.HTTPError:
+                parser.error("Start Ollama on localhost port 11434 or use --demo.")
             except ValueError as exc:
                 parser.error(str(exc))
-            model = Model(ChatOpenAI(model=os.getenv("OPENAI_MODEL", "gpt-4.1-mini"),
-                                     timeout=45, max_retries=1))
+            model = Model(ChatOllama(model=model_name, base_url="http://127.0.0.1:11434",
+                                     temperature=0, num_ctx=16384,
+                                     client_kwargs={"timeout": 240}))
             graph = build_graph(jobs, model)
         config = {"configurable": {"thread_id": str(uuid4())}, "recursion_limit": 100}
         result = graph.invoke({"request": request}, config)

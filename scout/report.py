@@ -33,6 +33,7 @@ def make_brief(state, model):
     postings = [p for p, _ in relevant]
     skills, employers = {}, {}
     recently_posted, dates, pay = [], [], {}
+    currency = request.currency or CURRENCIES[request.country]
     as_of = date.fromisoformat(state["as_of"])
     for p, finding in relevant:
         for skill in sorted({skill_key(s) for s in finding.skills} - {""}):
@@ -49,7 +50,7 @@ def make_brief(state, model):
                 if day >= as_of - timedelta(days=6):
                     recently_posted.append(p.id)
         value = midpoint(p)
-        if value is not None:
+        if value is not None and (p.salary_currency or CURRENCIES[request.country]) == currency:
             pay[p.id] = value
 
     ids = [p.id for p in postings]
@@ -75,7 +76,7 @@ def make_brief(state, model):
     for skill in ranked_skills:
         add(f"{skill} appeared in {len(skills[skill])} of {total} posting snippets.", skills[skill])
 
-    currency = CURRENCIES[request.country]
+
     band = None
     share = len(pay) / max(1, total)
     if total:
@@ -131,8 +132,12 @@ def make_brief(state, model):
                 "Salary uses advertised annualized midpoints, excludes predictions and incomplete ranges, "
                 "and annualizes confirmed full-time hourly figures at 2,080 hours and monthly figures at 12 months.",
                 "Pay disclosure here means a usable disclosed range. Snippets may omit pay and skills.",
-                "No currency conversion. Requested currency: " + (request.currency or currency)
-                + ". Reported currency: " + currency + ".",
+
+                "Pay calculations use only " + currency + " ranges. No currency conversion.",
+                *(
+                    ["Jobicy covers only recent remote ads. Location refers to work eligibility."]
+                    if state["source"].startswith("Jobicy") else []
+                ),
                 "Hiring outlook reflects observed posting pressure. Candidate supply and time-to-hire are unmeasured.",
             ],
         },

@@ -34,7 +34,7 @@ This offline rehearsal uses fictional job postings. Its figures demonstrate the 
 - Sample counts reflect the bounded source search. They do not estimate total vacancies.
 - Salary uses advertised annualized midpoints, excludes predictions and incomplete ranges, and annualizes confirmed full-time hourly figures at 2,080 hours and monthly figures at 12 months.
 - Pay disclosure here means a usable disclosed range. Snippets may omit pay and skills.
-- No currency conversion. Requested currency: INR. Reported currency: INR.
+- Pay calculations use only INR ranges. No currency conversion.
 - Hiring outlook reflects observed posting pressure. Candidate supply and time-to-hire are unmeasured.
 
 ## Evidence index

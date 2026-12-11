@@ -19,16 +19,24 @@ python -m scout --demo --role "Engineer" --location "Texas" --country us
 
 For the second command, answer `Mechanical Engineer` and `Austin, TX`. Try `Engineer` as the first answer to see the scout re-ask only the unresolved question. Use `--out runs/my-run` to preserve separate outputs. Demo data is fictional and uses a fixed date for reproducibility. The two recorded outputs are in [samples](samples).
 
-### Live mode
+### Live mode with no paid services
 
-Copy `.env.example` to `.env`. Add your OpenAI key and [Adzuna application credentials](https://developer.adzuna.com/). Check current API terms and account limits before sharing live evidence. Leave `--demo` off:
+Start [Ollama](https://ollama.com/download) and download the local instruct model once. The default model uses Ollama on localhost and has no per-call API charge. Initial setup downloads model files and Python packages.
 
 ```sh
-python -m scout --role "Data Analyst" --location "Bangalore" --country in --out runs/live-india
-python -m scout --role "Mechanical Engineer" --location "Austin, TX" --country us --seniority "Senior" --out runs/live-austin
+ollama pull qwen3:4b-instruct
+python -m scout --role "Software Engineer" --location "United States" --country us --workplace remote --out runs/live-remote
 ```
 
-Country selects the jobs index and the reporting currency. Supported indices in the CLI are `in`, `us`, `gb`, `ca`, and `au`. The optional `--workplace any|remote|hybrid|on-site` and `--seniority` filters are enforced during relevance analysis against available snippets. `--currency` records a requested currency; reports use the source's local currency and disclose any mismatch. Adding keys may incur provider charges. Only share output that you are permitted to redistribute.
+The default [Jobicy public API](https://jobicy.com/jobs-rss-feed) requires no key or account. It covers recent remote postings and work eligibility, so it cannot measure a whole city's hiring market. Search broadening explores nearby titles and available cursor pages within its fixed seven-day feed. Preserve the Jobicy attribution and listing URLs. In this mode, country helps select the eligibility region. India uses the APAC index and includes worldwide listings, with relevance checked against the request. Use the summary and run notes to see what was covered.
+
+For geographic markets outside the remote-only feed, optionally copy `.env.example` to `.env`, add your [Adzuna evaluation credentials](https://developer.adzuna.com/), and pass `--source adzuna`. This is subject to the available evaluation allowance and Adzuna terms. No paid plan is needed for the default Jobicy workflow.
+
+```sh
+python -m scout --source adzuna --role "Data Analyst" --location "Bangalore" --country in --out runs/live-india
+```
+
+`--seniority` and `--workplace` constraints are checked during relevance analysis. Pay uses the country's default currency or the one specified by `--currency`, and rows in other currencies are excluded without conversion. The CLI requires an installed local model for live analysis. Both offline sample paths still work with `--demo` and no model download.
 
 ## Graph
 
@@ -45,7 +53,7 @@ flowchart LR
 ```
 
 - **Intake and clarify** combine basic ambiguity rules with model classification. The graph surfaces one or two questions, then resumes via `Command(resume=...)` on the same checkpoint thread. Accepted answers survive a re-prompt.
-- **Plan and fetch** constrain tool arguments to the original role and close title variants, the original geography, bounded pages, and an age window. Up to three tool calls run per stage across at most three stages. Each broadening adds 15 days to the initial window and can explore equivalent titles or more pages. Adzuna network errors, 429s and 5xx responses get up to two HTTP retries per search call.
+- **Plan and fetch** constrain tool arguments to the original role and close title variants, the original geography, bounded pages, and an age window. Up to three tool calls run per stage across at most three stages. Adzuna broadening adds 15 days to the initial window. Both providers can explore equivalent titles or additional pages. Adzuna network errors, 429s and 5xx responses get up to two HTTP retries per search call.
 - **Analyse and report** classify groups of at most 20, retry invalid structured results once, and exclude unclassified IDs from claims. Aggregation computes exact counts and sample statistics in Python. JSON includes source IDs, URLs and evidence rows. The final schema is validated with Pydantic.
 
 ## Reading the brief
@@ -62,6 +70,6 @@ flowchart LR
 python -m unittest discover -s tests -v
 ```
 
-The suite covers direct and interrupted runs, re-prompting, thin and empty samples, 216 ads across batches, incomplete batch responses, aliases, salary normalization, and mocked Adzuna network failures. The bundled samples were generated through the CLI with fixtures. A real Adzuna/OpenAI run requires active credentials and is not represented by the samples.
+The suite covers direct and interrupted runs, re-prompting, thin and empty samples, 216 ads across batches, incomplete batch responses, aliases, salary normalization, and mocked Adzuna network failures. The bundled samples were generated through the CLI with fixtures. The Jobicy endpoint was checked with a live public request. Local model tool calls and structured outputs are tested with mock responses. The samples are fictional and do not represent a live market run.
 
 See the [one-page engineering write-up](WRITEUP.md) and the [timed walkthrough outline](DEMO.md).
