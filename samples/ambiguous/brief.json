@@ -1,0 +1,319 @@
+{
+  "role": "Mechanical Engineer",
+  "location": "Austin, TX",
+  "source": "Synthetic fixtures (offline demo, no market claims)",
+  "summary": "This offline rehearsal uses fictional job postings. Its figures demonstrate the reporting workflow.",
+  "insights": [
+    {
+      "finding": "8 relevant unique postings reviewed in this run.",
+      "confidence": "Low",
+      "postings": 8,
+      "evidence_ids": [
+        "fixture-001",
+        "fixture-002",
+        "fixture-003",
+        "fixture-004",
+        "fixture-005",
+        "fixture-006",
+        "fixture-007",
+        "fixture-008"
+      ]
+    },
+    {
+      "finding": "7 of 8 dated postings appeared in the last 7 days.",
+      "confidence": "Low",
+      "postings": 7,
+      "evidence_ids": [
+        "fixture-001",
+        "fixture-002",
+        "fixture-003",
+        "fixture-004",
+        "fixture-005",
+        "fixture-006",
+        "fixture-007"
+      ]
+    },
+    {
+      "finding": "Example Employer 1 appeared in 2 of 8 postings.",
+      "confidence": "Low",
+      "postings": 2,
+      "evidence_ids": [
+        "fixture-001",
+        "fixture-008"
+      ]
+    },
+    {
+      "finding": "Example Employer 2 appeared in 1 of 8 postings.",
+      "confidence": "Low",
+      "postings": 1,
+      "evidence_ids": [
+        "fixture-002"
+      ]
+    },
+    {
+      "finding": "Example Employer 3 appeared in 1 of 8 postings.",
+      "confidence": "Low",
+      "postings": 1,
+      "evidence_ids": [
+        "fixture-003"
+      ]
+    },
+    {
+      "finding": "autocad appeared in 8 of 8 posting snippets.",
+      "confidence": "Low",
+      "postings": 8,
+      "evidence_ids": [
+        "fixture-001",
+        "fixture-002",
+        "fixture-003",
+        "fixture-004",
+        "fixture-005",
+        "fixture-006",
+        "fixture-007",
+        "fixture-008"
+      ]
+    },
+    {
+      "finding": "solidworks appeared in 8 of 8 posting snippets.",
+      "confidence": "Low",
+      "postings": 8,
+      "evidence_ids": [
+        "fixture-001",
+        "fixture-002",
+        "fixture-003",
+        "fixture-004",
+        "fixture-005",
+        "fixture-006",
+        "fixture-007",
+        "fixture-008"
+      ]
+    },
+    {
+      "finding": "gd&t appeared in 5 of 8 posting snippets.",
+      "confidence": "Low",
+      "postings": 5,
+      "evidence_ids": [
+        "fixture-002",
+        "fixture-003",
+        "fixture-005",
+        "fixture-006",
+        "fixture-008"
+      ]
+    },
+    {
+      "finding": "matlab appeared in 2 of 8 posting snippets.",
+      "confidence": "Low",
+      "postings": 2,
+      "evidence_ids": [
+        "fixture-003",
+        "fixture-006"
+      ]
+    },
+    {
+      "finding": "3 of 8 postings (38%) had usable disclosed pay.",
+      "confidence": "Low",
+      "postings": 3,
+      "evidence_ids": [
+        "fixture-001",
+        "fixture-004",
+        "fixture-007"
+      ]
+    },
+    {
+      "finding": "Annual posting-pay midpoint median was USD 86,500. The middle 50% was USD 85,000 to 88,000.",
+      "confidence": "Low",
+      "postings": 3,
+      "evidence_ids": [
+        "fixture-001",
+        "fixture-004",
+        "fixture-007"
+      ]
+    }
+  ],
+  "recommendations": {
+    "title": "Mechanical Engineer",
+    "salary_band": null,
+    "skills": [
+      "autocad",
+      "solidworks",
+      "gd&t",
+      "matlab"
+    ]
+  },
+  "outlook": "Competitive",
+  "outlook_reason": "Candidate supply is unmeasured. Use competitive as a planning default for a thin sample.",
+  "run_notes": {
+    "as_of": "2026-12-11",
+    "clarifications": [
+      {
+        "question": "Which exact role or discipline should we search for?",
+        "answer": "Engineer"
+      },
+      {
+        "question": "Which city or metro, or should we search the whole region?",
+        "answer": "Austin, TX"
+      },
+      {
+        "question": "Which exact role or discipline should we search for?",
+        "answer": "Mechanical Engineer"
+      }
+    ],
+    "search_plan": {
+      "titles": [
+        "Mechanical Engineer"
+      ],
+      "days": 30,
+      "target": 30
+    },
+    "observed_unique": 8,
+    "postings_analysed": 8,
+    "unclassified": 0,
+    "broadenings": 2,
+    "searches": [
+      {
+        "title": "Mechanical Engineer",
+        "page": 1,
+        "days": 30,
+        "stage": 0,
+        "retrieved": 8
+      },
+      {
+        "title": "Mechanical Engineer",
+        "page": 2,
+        "days": 45,
+        "stage": 1,
+        "retrieved": 0
+      },
+      {
+        "title": "Mechanical Engineer",
+        "page": 3,
+        "days": 60,
+        "stage": 2,
+        "retrieved": 0
+      }
+    ],
+    "warnings": [],
+    "below_target": true,
+    "assumptions": [
+      "Sample counts reflect the bounded source search. They do not estimate total vacancies.",
+      "Salary uses advertised annualized midpoints, excludes predictions and incomplete ranges, and annualizes confirmed full-time hourly figures at 2,080 hours and monthly figures at 12 months.",
+      "Pay disclosure here means a usable disclosed range. Snippets may omit pay and skills.",
+      "No currency conversion. Requested currency: USD. Reported currency: USD.",
+      "Hiring outlook reflects observed posting pressure. Candidate supply and time-to-hire are unmeasured."
+    ]
+  },
+  "evidence": [
+    {
+      "id": "fixture-001",
+      "title": "Mechanical Engineer",
+      "employer": "Example Employer 1",
+      "location": "Austin, TX",
+      "description": "Skills: SolidWorks, AutoCAD. Team reference 1.",
+      "created": "2026-12-11",
+      "url": "",
+      "salary_min": 76000.0,
+      "salary_max": 91000.0,
+      "salary_period": "year",
+      "predicted": false,
+      "full_time": true
+    },
+    {
+      "id": "fixture-002",
+      "title": "Mechanical Engineer",
+      "employer": "Example Employer 2",
+      "location": "Austin, TX",
+      "description": "Skills: SolidWorks, AutoCAD, GD&T. Team reference 2.",
+      "created": "2026-12-10",
+      "url": "",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_period": "year",
+      "predicted": false,
+      "full_time": true
+    },
+    {
+      "id": "fixture-003",
+      "title": "Mechanical Engineer",
+      "employer": "Example Employer 3",
+      "location": "Austin, TX",
+      "description": "Skills: SolidWorks, AutoCAD, GD&T, MATLAB. Team reference 3.",
+      "created": "2026-12-09",
+      "url": "",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_period": "year",
+      "predicted": false,
+      "full_time": true
+    },
+    {
+      "id": "fixture-004",
+      "title": "Mechanical Engineer",
+      "employer": "Example Employer 4",
+      "location": "Austin, TX",
+      "description": "Skills: SolidWorks, AutoCAD. Team reference 4.",
+      "created": "2026-12-08",
+      "url": "",
+      "salary_min": 79000.0,
+      "salary_max": 94000.0,
+      "salary_period": "year",
+      "predicted": false,
+      "full_time": true
+    },
+    {
+      "id": "fixture-005",
+      "title": "Mechanical Engineer",
+      "employer": "Example Employer 5",
+      "location": "Austin, TX",
+      "description": "Skills: SolidWorks, AutoCAD, GD&T. Team reference 5.",
+      "created": "2026-12-07",
+      "url": "",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_period": "year",
+      "predicted": false,
+      "full_time": true
+    },
+    {
+      "id": "fixture-006",
+      "title": "Mechanical Engineer",
+      "employer": "Example Employer 6",
+      "location": "Austin, TX",
+      "description": "Skills: SolidWorks, AutoCAD, GD&T, MATLAB. Team reference 6.",
+      "created": "2026-12-06",
+      "url": "",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_period": "year",
+      "predicted": false,
+      "full_time": true
+    },
+    {
+      "id": "fixture-007",
+      "title": "Mechanical Engineer",
+      "employer": "Example Employer 7",
+      "location": "Austin, TX",
+      "description": "Skills: SolidWorks, AutoCAD. Team reference 7.",
+      "created": "2026-12-05",
+      "url": "",
+      "salary_min": 82000.0,
+      "salary_max": 97000.0,
+      "salary_period": "year",
+      "predicted": false,
+      "full_time": true
+    },
+    {
+      "id": "fixture-008",
+      "title": "Mechanical Engineer",
+      "employer": "Example Employer 1",
+      "location": "Austin, TX",
+      "description": "Skills: SolidWorks, AutoCAD, GD&T. Team reference 8.",
+      "created": "2026-12-04",
+      "url": "",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_period": "year",
+      "predicted": false,
+      "full_time": true
+    }
+  ]
+}
