@@ -56,7 +56,7 @@ def run():
                 if not os.getenv("GROQ_API_KEY"):
                     parser.error("Set GROQ_API_KEY in .env to use Groq, or use --llm ollama.")
                 chat = ChatGroq(model="openai/gpt-oss-20b", reasoning_effort="low",
-                                temperature=0, timeout=35, max_retries=0)
+                                temperature=0, timeout=35, max_retries=2)
             else:
                 model_name = os.getenv("OLLAMA_MODEL", "qwen3:4b-instruct")
                 try:
@@ -70,7 +70,7 @@ def run():
                 chat = ChatOllama(model=model_name, base_url="http://127.0.0.1:11434",
                                   temperature=0, num_ctx=16384,
                                   client_kwargs={"timeout": 240})
-            model = Model(chat)
+            model = Model(chat, snippet_limit=700 if args.llm == "groq" else 1600)
             graph = build_graph(jobs, model)
         config = {"configurable": {"thread_id": str(uuid4())}, "recursion_limit": 100}
         result = graph.invoke({"request": request}, config)
