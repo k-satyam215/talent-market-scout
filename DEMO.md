@@ -16,4 +16,4 @@ python -m scout --demo --role "Engineer" --location "Texas" --country us --out r
 python -m unittest discover -s tests -v
 ```
 
-The bundled recordings of output in `samples/` use fictional fixtures. For a live run, start Ollama and follow the README command for the public Jobicy remote feed. Verify your live source and outputs before sharing them.
+The bundled recordings of output in `samples/` use fictional fixtures. The README includes live commands for Groq and Ollama using the public Jobicy remote feed. A submitted walkthrough can show the saved JSON and Markdown under samples/live, including the two clarification answers and any provider warnings. Verify your live source and outputs before sharing them.

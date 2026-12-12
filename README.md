@@ -46,7 +46,7 @@ For geographic markets outside the remote-only feed, optionally copy `.env.examp
 python -m scout --source adzuna --role "Data Analyst" --location "Bangalore" --country in --out runs/live-india
 ```
 
-`--seniority` and `--workplace` constraints are checked during relevance analysis. Pay uses the country's default currency or the one specified by `--currency`, and rows in other currencies are excluded without conversion. Live analysis requires either an installed local model or a Groq API key. Both offline sample paths still work with `--demo` and no model download.
+`--seniority` and `--workplace` constraints are checked during relevance analysis. Pay uses the country's default currency or the one specified by `--currency`, and rows in other currencies are excluded without conversion. Live analysis requires either an installed local model or a Groq API key. Both offline sample paths still work with `--demo` and no model download. The [live samples](samples/live) record a clear request and a clarification run using Groq and Jobicy. Treat their counts as dated observations from the remote feed.
 
 ## Graph
 
