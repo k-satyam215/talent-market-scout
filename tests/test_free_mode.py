@@ -1,9 +1,11 @@
 import json
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
 import unittest
 from uuid import uuid4
 
 import httpx
-from langchain_ollama import ChatOllama
 
 from scout.graph import build_graph
 from scout.jobs import Jobicy
@@ -40,61 +42,18 @@ class FreeLivePathTests(unittest.TestCase):
         self.assertEqual(first[0].salary_period, "hour")
         self.assertEqual(first[0].salary_currency, "USD")
 
-    def test_ollama_schema_and_tool_flow(self):
-        schemas = []
-        choices = []
-        requests = []
+    def test_demo_cli_exports_without_groq_key(self):
+        from scout.__main__ import run
 
-        def respond_ollama(request):
-            payload = json.loads(request.content)
-            shape = payload.get("format")
-            message = {"role": "assistant", "content": ""}
-            if shape:
-                fields = shape["properties"]
-                schemas.append(set(fields))
-                if "fields" in fields:
-                    answer = {"fields": []}
-                elif "titles" in fields:
-                    answer = {"titles": ["Software Engineer"], "days": 7, "target": 10}
-                elif "findings" in fields:
-                    answer = {"findings": [{"id": "1", "relevant": True, "skills": ["Python"]}]}
-                else:
-                    answer = {"summary_sentences": ["The feed includes a remote engineering role.",
-                                                     "The sample is too small for a market estimate."]}
-                message["content"] = json.dumps(answer)
-            else:
-                name = payload["tools"][0]["function"]["name"]
-                choices.append(name)
-                message["tool_calls"] = [{"function": {"name": name, "arguments": {
-                    "title": "Software Engineer", "page": 1
-                }}}]
-            return httpx.Response(200, json={"model": "test", "message": message, "done": True})
-
-        def respond_jobs(request):
-            requests.append(request)
-            return httpx.Response(200, json={"jobs": [{
-                "id": 1, "jobTitle": "Software Engineer", "jobGeo": "Anywhere",
-                "jobExcerpt": "Python", "url": "https://jobicy.com/jobs/example",
-                "salaryMin": 30000, "salaryMax": 45000, "salaryPeriod": "yearly",
-                "salaryCurrency": "CAD",
-            }]})
-
-        chat = ChatOllama(model="test", base_url="http://127.0.0.1:11434",
-                          sync_client_kwargs={"transport": httpx.MockTransport(respond_ollama)})
-        with httpx.Client(transport=httpx.MockTransport(respond_jobs)) as client:
-            result = build_graph(Jobicy(client), Model(chat)).invoke(
-                {"request": Request(role="Software Engineer", location="United States", country="us",
-                                    workplace="remote")},
-                {"configurable": {"thread_id": str(uuid4())}},
-            )
-        brief = result["brief"]
-        self.assertEqual(brief["run_notes"]["postings_analysed"], 1)
-        self.assertEqual(len(requests), 1)
-        self.assertEqual(choices, ["search_jobs"] * 3)
-        self.assertIn({"findings"}, schemas)
-        self.assertIn("Python".lower(), brief["recommendations"]["skills"])
-        self.assertIn("0 of 1 postings", next(i["finding"] for i in brief["insights"]
-                                              if "usable disclosed pay" in i["finding"]))
+        with tempfile.TemporaryDirectory() as directory:
+            args = ["scout", "--demo", "--role", "Data Analyst", "--location", "Bangalore",
+                    "--country", "in", "--out", directory]
+            with (patch("sys.argv", args), patch.dict("os.environ", {"GROQ_API_KEY": ""}),
+                  patch("scout.__main__.load_dotenv"), patch("builtins.print")):
+                self.assertEqual(run(), 0)
+            brief = json.loads((Path(directory) / "brief.json").read_text(encoding="utf-8"))
+            self.assertIn("Synthetic fixtures", brief["source"])
+            self.assertTrue((Path(directory) / "brief.md").is_file())
 
 
 class GroqBackendTests(unittest.TestCase):

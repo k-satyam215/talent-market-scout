@@ -1,7 +1,5 @@
-import os
 import unittest
 from datetime import date
-from unittest.mock import patch
 from uuid import uuid4
 
 import httpx
@@ -9,7 +7,7 @@ from langgraph.types import Command
 
 from scout.demo import FixtureJobs, FixtureModel
 from scout.graph import build_graph
-from scout.jobs import Adzuna, JobsUnavailable
+from scout.jobs import Jobicy, JobsUnavailable
 from scout.models import Batch, Finding, Plan, Posting, Request
 from scout.report import markdown, midpoint
 
@@ -105,37 +103,35 @@ class GraphTests(unittest.TestCase):
 
 
 class SourceTests(unittest.TestCase):
-    @patch.dict(os.environ, {"ADZUNA_APP_ID": "test", "ADZUNA_APP_KEY": "test"})
     def test_rate_limit_timeout_then_success(self):
         calls = []
 
         def response(request):
-            self.assertEqual(request.url.params["where"], "Austin, TX")
+            self.assertEqual(request.url.params["geo"], "usa,anywhere")
             calls.append(request.url.path)
             if len(calls) == 1:
                 return httpx.Response(429, headers={"Retry-After": "1"})
             if len(calls) == 2:
                 raise httpx.ReadTimeout("mock timeout")
-            return httpx.Response(200, json={"results": [{"id": "1", "title": "Engineer",
-                                                          "salary_min": "oops",
-                                                          "salary_max": 100000}]})
+            return httpx.Response(200, json={"jobs": [{"id": "1", "jobTitle": "Engineer",
+                                                          "salaryMin": "oops",
+                                                          "salaryMax": 100000}]})
 
         with httpx.Client(transport=httpx.MockTransport(response)) as client:
             delay = []
-            items = Adzuna(client, delay.append).search(
+            items = Jobicy(client, delay.append).search(
                 Request(role="Mechanical Engineer", location="Austin, TX", country="us"),
                 "Mechanical Engineer", 30, 1,
             )
         self.assertEqual(delay, [1, 1])
         self.assertEqual(len(calls), 3)
         self.assertIsNone(items[0].salary_min)
-        self.assertTrue(items[0].predicted)
+        self.assertFalse(items[0].predicted)
 
-    @patch.dict(os.environ, {"ADZUNA_APP_ID": "test", "ADZUNA_APP_KEY": "test"})
     def test_api_error_excludes_credentials(self):
         with httpx.Client(transport=httpx.MockTransport(lambda _: httpx.Response(401))) as client:
-            with self.assertRaisesRegex(JobsUnavailable, r"^Adzuna search failed \(HTTP 401\)\.$"):
-                Adzuna(client).search(Request(role="Data Analyst", location="London", country="gb"),
+            with self.assertRaisesRegex(JobsUnavailable, r"^Jobicy search failed \(HTTP 401\)\.$"):
+                Jobicy(client).search(Request(role="Data Analyst", location="London", country="gb"),
                                        "Data Analyst", 30, 1)
 
     def test_salary_normalization(self):

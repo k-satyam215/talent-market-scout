@@ -2,12 +2,12 @@
   "role": "Software Engineer",
   "location": "United States",
   "source": "Jobicy public API (remote jobs, seven-day feed)",
-  "summary": "The scout found 50 relevant postings in its bounded search for Software Engineer in United States. Treat the observed demand, skills and pay as signals from this sample.",
+  "summary": "The scout found 67 relevant postings in its bounded search for Software Engineer in United States. Treat the observed demand, skills and pay as signals from this sample.",
   "insights": [
     {
-      "finding": "50 relevant unique postings reviewed in this run.",
-      "confidence": "Medium",
-      "postings": 50,
+      "finding": "67 relevant unique postings reviewed in this run.",
+      "confidence": "High",
+      "postings": 67,
       "evidence_ids": [
         "168527",
         "168504",
@@ -54,17 +54,34 @@
         "159403",
         "168429",
         "168426",
-        "168393",
         "168297",
         "168254",
         "168205",
-        "168134"
+        "168134",
+        "159357",
+        "168090",
+        "167957",
+        "167935",
+        "167746",
+        "163559",
+        "161171",
+        "160299",
+        "159470",
+        "159463",
+        "154965",
+        "154961",
+        "154951",
+        "154842",
+        "154810",
+        "154593",
+        "152574",
+        "152566"
       ]
     },
     {
-      "finding": "50 of 50 dated postings appeared in the last 7 days.",
-      "confidence": "Medium",
-      "postings": 50,
+      "finding": "67 of 67 dated postings appeared in the last 7 days.",
+      "confidence": "High",
+      "postings": 67,
       "evidence_ids": [
         "168527",
         "168504",
@@ -111,15 +128,32 @@
         "159403",
         "168429",
         "168426",
-        "168393",
         "168297",
         "168254",
         "168205",
-        "168134"
+        "168134",
+        "159357",
+        "168090",
+        "167957",
+        "167935",
+        "167746",
+        "163559",
+        "161171",
+        "160299",
+        "159470",
+        "159463",
+        "154965",
+        "154961",
+        "154951",
+        "154842",
+        "154810",
+        "154593",
+        "152574",
+        "152566"
       ]
     },
     {
-      "finding": "Canonical appeared in 7 of 50 postings.",
+      "finding": "Canonical appeared in 7 of 67 postings.",
       "confidence": "Low",
       "postings": 7,
       "evidence_ids": [
@@ -133,7 +167,7 @@
       ]
     },
     {
-      "finding": "Temporal Technologies appeared in 6 of 50 postings.",
+      "finding": "Temporal Technologies appeared in 6 of 67 postings.",
       "confidence": "Low",
       "postings": 6,
       "evidence_ids": [
@@ -146,59 +180,52 @@
       ]
     },
     {
-      "finding": "Cresta appeared in 3 of 50 postings.",
+      "finding": "Cresta appeared in 4 of 67 postings.",
       "confidence": "Low",
-      "postings": 3,
+      "postings": 4,
       "evidence_ids": [
         "168353",
         "167756",
-        "168254"
+        "168254",
+        "167746"
       ]
     },
     {
-      "finding": "ai appeared in 1 of 50 posting snippets.",
+      "finding": "go appeared in 1 of 67 posting snippets.",
       "confidence": "Low",
       "postings": 1,
       "evidence_ids": [
-        "168205"
+        "159594"
       ]
     },
     {
-      "finding": "canary deployment appeared in 1 of 50 posting snippets.",
+      "finding": "golang appeared in 1 of 67 posting snippets.",
       "confidence": "Low",
       "postings": 1,
       "evidence_ids": [
-        "168134"
+        "159594"
       ]
     },
     {
-      "finding": "conversation intelligence appeared in 1 of 50 posting snippets.",
+      "finding": "identity management appeared in 1 of 67 posting snippets.",
       "confidence": "Low",
       "postings": 1,
       "evidence_ids": [
-        "168254"
+        "159594"
       ]
     },
     {
-      "finding": "conversational ai appeared in 1 of 50 posting snippets.",
+      "finding": "open source appeared in 1 of 67 posting snippets.",
       "confidence": "Low",
       "postings": 1,
       "evidence_ids": [
-        "168254"
+        "159594"
       ]
     },
     {
-      "finding": "decoy assets appeared in 1 of 50 posting snippets.",
-      "confidence": "Low",
-      "postings": 1,
-      "evidence_ids": [
-        "168134"
-      ]
-    },
-    {
-      "finding": "34 of 50 postings (68%) had usable disclosed pay.",
-      "confidence": "Medium",
-      "postings": 34,
+      "finding": "47 of 67 postings (70%) had usable disclosed pay.",
+      "confidence": "High",
+      "postings": 47,
       "evidence_ids": [
         "168504",
         "168455",
@@ -229,17 +256,30 @@
         "168406",
         "168222",
         "159403",
-        "168393",
         "168297",
         "168254",
         "168205",
-        "168134"
+        "168134",
+        "159357",
+        "168090",
+        "167935",
+        "167746",
+        "163559",
+        "159470",
+        "159463",
+        "154965",
+        "154961",
+        "154951",
+        "154842",
+        "154810",
+        "154593",
+        "152574"
       ]
     },
     {
-      "finding": "Annual posting-pay midpoint median was USD 201,750. The middle 50% was USD 169,588 to 228,750.",
-      "confidence": "Medium",
-      "postings": 34,
+      "finding": "Annual posting-pay midpoint median was USD 200,000. The middle 50% was USD 160,235 to 230,000.",
+      "confidence": "High",
+      "postings": 47,
       "evidence_ids": [
         "168504",
         "168455",
@@ -270,11 +310,24 @@
         "168406",
         "168222",
         "159403",
-        "168393",
         "168297",
         "168254",
         "168205",
-        "168134"
+        "168134",
+        "159357",
+        "168090",
+        "167935",
+        "167746",
+        "163559",
+        "159470",
+        "159463",
+        "154965",
+        "154961",
+        "154951",
+        "154842",
+        "154810",
+        "154593",
+        "152574"
       ]
     }
   ],
@@ -283,19 +336,18 @@
     "salary_band": {
       "currency": "USD",
       "period": "year",
-      "min": 169588,
-      "max": 228750
+      "min": 160235,
+      "max": 230000
     },
     "skills": [
-      "ai",
-      "canary deployment",
-      "conversation intelligence",
-      "conversational ai",
-      "decoy assets"
+      "go",
+      "golang",
+      "identity management",
+      "open source"
     ]
   },
-  "outlook": "Competitive",
-  "outlook_reason": "Observed postings indicate employers are hiring in this market; candidate supply is unmeasured.",
+  "outlook": "Hard to fill",
+  "outlook_reason": "Recent postings across multiple employers suggest hiring pressure; verify candidate supply.",
   "run_notes": {
     "as_of": "2026-12-12",
     "clarifications": [],
@@ -309,8 +361,8 @@
       "target": 60
     },
     "observed_unique": 68,
-    "postings_analysed": 50,
-    "unclassified": 18,
+    "postings_analysed": 67,
+    "unclassified": 0,
     "broadenings": 2,
     "searches": [
       {
@@ -336,10 +388,9 @@
       }
     ],
     "warnings": [
-      "Analysis unavailable for a batch of 18 postings.",
       "Summary model unavailable; rendered fallback."
     ],
-    "below_target": true,
+    "below_target": false,
     "assumptions": [
       "Sample counts reflect the bounded source search. They do not estimate total vacancies.",
       "Salary uses advertised annualized midpoints, excludes predictions and incomplete ranges, and annualizes confirmed full-time hourly figures at 2,080 hours and monthly figures at 12 months.",
@@ -1026,21 +1077,6 @@
       "full_time": true
     },
     {
-      "id": "168393",
-      "title": "Engineering Manager, Rewards",
-      "employer": "Consensys",
-      "location": "EMEA,  USA",
-      "description": "Remote listing. Please note that we are unable to consider applications from candidates based in France, Italy, or Germany for this role. Money is moving onto the internet, and the shift has a name: Open Money. This is money that is open, portable, agentic, and owned by you. MetaMask spent the last ten years building it; with…",
-      "created": "2026-12-10T16:00:21+00:00",
-      "url": "https://jobicy.com/jobs/168393-engineering-manager-rewards",
-      "salary_min": 185000.0,
-      "salary_max": 261000.0,
-      "salary_period": "year",
-      "salary_currency": "USD",
-      "predicted": false,
-      "full_time": true
-    },
-    {
       "id": "168297",
       "title": "Full-Stack Engineer, AI Platform",
       "employer": "Thumbtack",
@@ -1097,6 +1133,276 @@
       "salary_max": 180000.0,
       "salary_period": "year",
       "salary_currency": "USD",
+      "predicted": false,
+      "full_time": true
+    },
+    {
+      "id": "159357",
+      "title": "Senior QA Engineer - US Remote",
+      "employer": "PerfectServe",
+      "location": "USA",
+      "description": "Remote listing. What is PerfectServe? PerfectServe is a leading provider of clinical communication and physician scheduling solutions in the health IT space. The company was founded in 1997 and has grown steadily since then, with a notable jump after several major acquisitions were announced in 2019. PerfectServe now has 400+ employees, 30,000+ customers — spanning medical practices,…",
+      "created": "2026-12-07T04:04:27+00:00",
+      "url": "https://jobicy.com/jobs/159357-senior-qa-engineer-us-remote",
+      "salary_min": 100000.0,
+      "salary_max": 130000.0,
+      "salary_period": "year",
+      "salary_currency": "USD",
+      "predicted": false,
+      "full_time": true
+    },
+    {
+      "id": "168090",
+      "title": "Metro Field Engineer",
+      "employer": "ChargePoint",
+      "location": "USA",
+      "description": "Remote listing. About Us With electric vehicles expected to be nearly 30% of new vehicle sales by 2025 and more than 50% by 2040, electric mobility is becoming a reality. ChargePoint (NYSE: CHPT) is at the center of this revolution, powering one of the world’s leading EV charging networks and a comprehensive set of hardware, software and…",
+      "created": "2026-12-08T14:23:42+00:00",
+      "url": "https://jobicy.com/jobs/168090-metro-field-engineer",
+      "salary_min": 37.0,
+      "salary_max": 50.0,
+      "salary_period": "hour",
+      "salary_currency": "USD",
+      "predicted": false,
+      "full_time": true
+    },
+    {
+      "id": "167957",
+      "title": "Senior Sales Development Representative - US (4 Day Week + Remote)",
+      "employer": "Laminar Projects",
+      "location": "USA",
+      "description": "Remote listing. Still get a buzz from a cold call? Good. So do we. Our SDRs call commercial, project and operations leaders at some of the UK's biggest construction firms. They're busy, they're blunt, and they've heard every software pitch going (some of them twice before lunch). Earn their two minutes, find a genuine problem on a…",
+      "created": "2026-12-07T16:05:31+00:00",
+      "url": "https://jobicy.com/jobs/167957-senior-sales-development-representative-us-4-day-week-remote",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_period": "unknown",
+      "salary_currency": "unknown",
+      "predicted": false,
+      "full_time": true
+    },
+    {
+      "id": "167935",
+      "title": "Senior Engineering Manager, DC Buying",
+      "employer": "Afresh",
+      "location": "USA",
+      "description": "Remote listing. Afresh, the AI platform for grocery, began by tackling the most complex problem in the industry: fresh, and has evolved into the core AI platform for grocers. By leveraging proprietary AI designed for high-volatility environments, we empower partners like Albertsons, Meijer, and Wakefern to drive smarter decisions across their entire enterprise. Following record-breaking 70% revenue…",
+      "created": "2026-12-07T13:48:28+00:00",
+      "url": "https://jobicy.com/jobs/167935-senior-engineering-manager-dc-buying",
+      "salary_min": 203745.0,
+      "salary_max": 275655.0,
+      "salary_period": "year",
+      "salary_currency": "USD",
+      "predicted": false,
+      "full_time": true
+    },
+    {
+      "id": "167746",
+      "title": "Senior Infrastructure Engineer/SRE",
+      "employer": "Cresta",
+      "location": "USA",
+      "description": "Remote listing. Cresta unlocks the true potential of the customer experience, turning every conversation into a competitive advantage. Cresta’s unified AI platform combines conversational AI agents, real-time human agent augmentation, and comprehensive conversation intelligence to drive revenue and efficiency gains across every channel. The world’s leading companies, including United Airlines, Cox Communications, and Marriott, use Cresta to…",
+      "created": "2026-12-06T08:40:20+00:00",
+      "url": "https://jobicy.com/jobs/167746-senior-infrastructure-engineer-sre",
+      "salary_min": 205000.0,
+      "salary_max": 270000.0,
+      "salary_period": "year",
+      "salary_currency": "USD",
+      "predicted": false,
+      "full_time": true
+    },
+    {
+      "id": "163559",
+      "title": "Senior Manager, Product Marketing (remote within the United States)",
+      "employer": "League",
+      "location": "USA",
+      "description": "Remote listing. About League League is one of the fastest-growing technology companies in Canada and the leading healthcare experience platform. Getting healthcare is often the easy part — finishing it is where things fall apart: people book the appointment and skip the follow-up, fill the prescription and stop taking it, get the referral and never make the…",
+      "created": "2026-12-11T03:28:07+00:00",
+      "url": "https://jobicy.com/jobs/163559-senior-manager-product-marketing-remote-within-the-united-states",
+      "salary_min": 110000.0,
+      "salary_max": 165300.0,
+      "salary_period": "year",
+      "salary_currency": "USD",
+      "predicted": false,
+      "full_time": true
+    },
+    {
+      "id": "161171",
+      "title": "QA Engineer",
+      "employer": "Neuroscale AI",
+      "location": "USA",
+      "description": "Remote listing. About Neuroscale AI Neuroscale AI is building a next-generation AI recruiting and talent intelligence platform that helps organizations turn hiring into a measurable, repeatable, and intelligent science. Our ARBI platform supports sourcing, screening, evaluation, sequencing, scheduling, recruiter workflow automation, and explainable candidate assessment for commercial enterprises, public-sector agencies, higher education, staffing organizations, and workforce-development teams.…",
+      "created": "2026-12-11T03:24:56+00:00",
+      "url": "https://jobicy.com/jobs/161171-qa-engineer-6",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_period": "unknown",
+      "salary_currency": "unknown",
+      "predicted": false,
+      "full_time": true
+    },
+    {
+      "id": "160299",
+      "title": "Product Manager – Discovery & Process Optimization",
+      "employer": "Quest Analytics",
+      "location": "USA",
+      "description": "Remote listing. Turn Complex Healthcare Problems Into Products That Work At Quest Analytics, we build technology that helps health plans navigate some of the most complex challenges in healthcare. We're looking for a Product Manager – Compliance & Operational Efficiency who can take complicated problems, create clarity, and turn that understanding into products and capabilities that make…",
+      "created": "2026-12-10T03:12:24+00:00",
+      "url": "https://jobicy.com/jobs/160299-product-manager-discovery-process-optimization",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_period": "unknown",
+      "salary_currency": "unknown",
+      "predicted": false,
+      "full_time": true
+    },
+    {
+      "id": "159470",
+      "title": "Lead Data Engineer",
+      "employer": "Oddball",
+      "location": "USA",
+      "description": "Remote listing. Oddball believes that the best products are built when companies understand and value the things they are working on. We value learning and growth and the ability to make a big impact at a small company. We believe that we can make big changes happen and improve the daily lives of millions of people by…",
+      "created": "2026-12-08T03:04:00+00:00",
+      "url": "https://jobicy.com/jobs/159470-lead-data-engineer",
+      "salary_min": 110000.0,
+      "salary_max": 145000.0,
+      "salary_period": "year",
+      "salary_currency": "USD",
+      "predicted": false,
+      "full_time": true
+    },
+    {
+      "id": "159463",
+      "title": "DevSecOps Engineer",
+      "employer": "Oddball",
+      "location": "USA",
+      "description": "Remote listing. Oddball believes that the best products are built when companies understand and value the things they are working on. We value learning and growth and the ability to make a big impact at a small company. We believe that we can make big changes happen and improve the daily lives of millions of people by…",
+      "created": "2026-12-08T03:04:12+00:00",
+      "url": "https://jobicy.com/jobs/159463-devsecops-engineer",
+      "salary_min": 110000.0,
+      "salary_max": 145000.0,
+      "salary_period": "year",
+      "salary_currency": "USD",
+      "predicted": false,
+      "full_time": true
+    },
+    {
+      "id": "154965",
+      "title": "Content Engineer, Developer Relations",
+      "employer": "Harness",
+      "location": "USA",
+      "description": "Remote listing. Harness is the AI Software Delivery Platform company, led by technologist and entrepreneur Jyoti Bansal (founder of AppDynamics, acquired by Cisco for $3.7B). Harness has raised approximately $570M in funding and is valued at $5.5B, backed by leading investors including Goldman Sachs, Menlo Ventures, IVP, Unusual Ventures, Citi Ventures, and more. As AI accelerates code…",
+      "created": "2026-12-11T03:22:14+00:00",
+      "url": "https://jobicy.com/jobs/154965-content-engineer-developer-relations",
+      "salary_min": 150000.0,
+      "salary_max": 162000.0,
+      "salary_period": "year",
+      "salary_currency": "USD",
+      "predicted": false,
+      "full_time": true
+    },
+    {
+      "id": "154961",
+      "title": "AppSec Sales Engineer",
+      "employer": "Harness",
+      "location": "USA",
+      "description": "Remote listing. Harness is the AI Software Delivery Platform company, led by technologist and entrepreneur Jyoti Bansal (founder of AppDynamics, acquired by Cisco for $3.7B). Harness has raised approximately $570M in funding and is valued at $5.5B, backed by leading investors including Goldman Sachs, Menlo Ventures, IVP, Unusual Ventures, Citi Ventures, and more. As AI accelerates code…",
+      "created": "2026-12-11T03:22:12+00:00",
+      "url": "https://jobicy.com/jobs/154961-appsec-sales-engineer",
+      "salary_min": 220000.0,
+      "salary_max": 290000.0,
+      "salary_period": "year",
+      "salary_currency": "USD",
+      "predicted": false,
+      "full_time": true
+    },
+    {
+      "id": "154951",
+      "title": "Principal Solutions Engineer, Emerging Technologies",
+      "employer": "1Password",
+      "location": "Canada,  USA",
+      "description": "Remote listing. 1Password is growing. We’ve surpassed $400M in ARR and we’re continuing to accelerate, earning a spot on the Forbes Cloud 100 for four years in a row and teaming up with iconic partners like Oracle Red Bull Racing. About 1Password At 1Password, we’re building the foundation for a safe, productive digital future. Our mission is…",
+      "created": "2026-12-10T03:10:24+00:00",
+      "url": "https://jobicy.com/jobs/154951-principal-solutions-engineer-emerging-technologies",
+      "salary_min": 171000.0,
+      "salary_max": 248000.0,
+      "salary_period": "year",
+      "salary_currency": "USD",
+      "predicted": false,
+      "full_time": true
+    },
+    {
+      "id": "154842",
+      "title": "Senior Security Engineer, Identity and Access Management",
+      "employer": "HackerOne",
+      "location": "Netherlands,  UK,  USA",
+      "description": "Remote listing. HackerOne is a global leader in Continuous Threat Exposure Management (CTEM). The HackerOne Platform unites agentic AI solutions with the ingenuity of the world’s largest community of security researchers to continuously discover, validate, prioritize, and remediate exposures across code, cloud, and AI systems. Through solutions like bug bounty, vulnerability disclosure, agentic pentesting, AI red teaming,…",
+      "created": "2026-12-09T03:23:51+00:00",
+      "url": "https://jobicy.com/jobs/154842-senior-security-engineer-identity-and-access-management",
+      "salary_min": 180000.0,
+      "salary_max": 220000.0,
+      "salary_period": "year",
+      "salary_currency": "USD",
+      "predicted": false,
+      "full_time": true
+    },
+    {
+      "id": "154810",
+      "title": "Senior Product Engineer - Americas",
+      "employer": "Ashby",
+      "location": "USA",
+      "description": "Remote listing. Hi I’m Abhik, Ashby's Co-Founder and VP of Engineering. We’re looking for a versatile, persistent product engineer who’s not afraid to set up reusable building blocks across the stack and advocate for the time and space to do so. At Ashby, all our engineers ship features end-to-end at a high pace. Example is the…",
+      "created": "2026-12-09T03:23:32+00:00",
+      "url": "https://jobicy.com/jobs/154810-senior-product-engineer-americas",
+      "salary_min": 210000.0,
+      "salary_max": 250000.0,
+      "salary_period": "year",
+      "salary_currency": "USD",
+      "predicted": false,
+      "full_time": true
+    },
+    {
+      "id": "154593",
+      "title": "Staff Infrastructure Engineer",
+      "employer": "TRM Labs",
+      "location": "USA",
+      "description": "Remote listing. Build a Safer World. TRM Labs provides AI-powered intelligence solutions that help public and private sector agencies investigate and disrupt crime. TRM's platforms enable investigators to trace illicit activity, build cases, and construct operating pictures of threat networks. Leading agencies and businesses worldwide rely on TRM to make the world safer and more secure. In…",
+      "created": "2026-12-06T03:10:41+00:00",
+      "url": "https://jobicy.com/jobs/154593-staff-infrastructure-engineer",
+      "salary_min": 205000.0,
+      "salary_max": 245000.0,
+      "salary_period": "year",
+      "salary_currency": "USD",
+      "predicted": false,
+      "full_time": true
+    },
+    {
+      "id": "152574",
+      "title": "Solution Engineer",
+      "employer": "RelationalAI",
+      "location": "Anywhere",
+      "description": "Remote listing. Who We Are At RelationalAI, we’re solving one of the most important challenges in artificial intelligence: how to teach large language models the logic, semantics, and business context of the modern enterprise. Frontier models are trained almost entirely on public data — they can speak about the world, but they don’t understand your business. We…",
+      "created": "2026-12-08T03:03:15+00:00",
+      "url": "https://jobicy.com/jobs/152574-solution-engineer-3",
+      "salary_min": 170000.0,
+      "salary_max": 200000.0,
+      "salary_period": "year",
+      "salary_currency": "USD",
+      "predicted": false,
+      "full_time": true
+    },
+    {
+      "id": "152566",
+      "title": "Support Engineer",
+      "employer": "Roboflow",
+      "location": "USA",
+      "description": "Remote listing. Who We Are Our mission is to make the world programmable. Sight is one of the key ways we understand the world, and soon this will be true for the software we use, too. We’re building the tools, community, and resources needed to make the world programmable with artificial intelligence. Roboflow simplifies building and using…",
+      "created": "2026-12-08T03:03:35+00:00",
+      "url": "https://jobicy.com/jobs/152566-support-engineer",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_period": "unknown",
+      "salary_currency": "unknown",
       "predicted": false,
       "full_time": true
     }
